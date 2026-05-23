@@ -42,7 +42,7 @@
                  : r < 0.8 ? 1.5 + Math.random() * 0.8
                  : 2.5 + Math.random() * 1.0;
       this.alpha = 0.5 + Math.random() * 0.5;
-      this.lightness = 65 + Math.random() * 35;
+      this.lightnessOffset = Math.random() * 25;
       this.morphProgress = 0;
       this.isMorphing = false;
       this.phase = Math.random() * Math.PI * 2;
@@ -282,6 +282,14 @@
     }
   }
 
+  var cachedBaseLit = 70;
+  function updateBaseLightness() {
+    cachedBaseLit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--particle-lightness')) || 70;
+  }
+  updateBaseLightness();
+  var litObserver = new MutationObserver(updateBaseLightness);
+  litObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
   function render() {
     ctx.clearRect(0, 0, w, h);
 
@@ -294,8 +302,8 @@
       var sz = p.size * persp * (1 - p.morphProgress * 0.15);
       if (sz < 0.4) continue;
 
-      var lit = p.lightness * (1 - p.morphProgress * 0.4) + mouseGlow * 20;
-      ctx.fillStyle = 'hsla(0,0%,' + lit + '%,' + alpha.toFixed(3) + ')';
+      var lit = (cachedBaseLit + p.lightnessOffset) * (1 - p.morphProgress * 0.3) + mouseGlow * 15;
+      ctx.fillStyle = 'hsla(0,0%,' + Math.min(lit, 100) + '%,' + alpha.toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(p.projX, p.projY, sz, 0, 6.2832);
       ctx.fill();

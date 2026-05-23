@@ -4,9 +4,38 @@
   var heroNavBtns = document.querySelectorAll('.hero-nav-btn');
   var hero = document.getElementById('hero');
   var canvasEl = document.getElementById('particle-canvas');
+  var topBar = document.getElementById('top-bar');
+  var themeToggle = document.getElementById('theme-toggle');
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
   var galleryGrid = document.getElementById('gallery-grid');
+
+  // Theme: detect system preference, respect saved choice
+  function getSystemTheme() {
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelector('meta[name="theme-color"]')
+      .setAttribute('content', theme === 'light' ? '#fafafa' : '#0a0a0a');
+  }
+
+  var savedTheme = localStorage.getItem('theme');
+  applyTheme(savedTheme || 'dark');
+
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
+    if (!localStorage.getItem('theme')) {
+      applyTheme(getSystemTheme());
+    }
+  });
+
+  themeToggle.addEventListener('click', function () {
+    var current = document.documentElement.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('theme', next);
+  });
 
   // Hero nav: hover morphs particles, click scrolls to section
   heroNavBtns.forEach(function (btn) {
@@ -29,12 +58,13 @@
     });
   });
 
-  // Fade canvas as user scrolls past hero
+  // Scroll: fade canvas + show top bar background
   window.addEventListener('scroll', function () {
     var scrollY = window.scrollY;
     var heroH = hero.offsetHeight;
     var ratio = Math.max(0, 1 - scrollY / (heroH * 0.6));
     canvasEl.style.opacity = ratio;
+    topBar.classList.toggle('scrolled', scrollY > 50);
   }, { passive: true });
 
   // Gallery: generate placeholder images
