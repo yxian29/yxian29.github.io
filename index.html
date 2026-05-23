@@ -17,47 +17,31 @@
 <body>
   <canvas id="particle-canvas"></canvas>
 
-  <nav id="side-nav" aria-label="Section navigation">
-    <button class="nav-icon" data-section="profile" aria-label="Profile">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+  <!-- Hero: full-screen particle showcase -->
+  <header id="hero">
+    <div class="hero-content">
+      <h1 class="hero-name">Yong Yi Xian</h1>
+      <p class="hero-tagline">Software Engineer &amp; Researcher</p>
+    </div>
+    <nav class="hero-nav">
+      <button class="hero-nav-btn" data-icon="profile" data-section="about">About</button>
+      <button class="hero-nav-btn" data-icon="projects" data-section="projects">Projects</button>
+      <button class="hero-nav-btn" data-icon="papers" data-section="papers">Papers</button>
+      <button class="hero-nav-btn" data-icon="gallery" data-section="gallery">Gallery</button>
+    </nav>
+    <div class="scroll-cue">
+      <span>scroll</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 4v12M4 12l4 4 4-4"/>
       </svg>
-    </button>
-    <button class="nav-icon" data-section="projects" aria-label="Projects">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3"/>
-        <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/>
-        <path d="M14 8l-4 8"/>
-      </svg>
-    </button>
-    <button class="nav-icon" data-section="papers" aria-label="Papers">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <line x1="8" y1="13" x2="16" y2="13"/>
-        <line x1="8" y1="17" x2="16" y2="17"/>
-      </svg>
-    </button>
-    <button class="nav-icon" data-section="gallery" aria-label="Gallery">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <circle cx="8.5" cy="10.5" r="2.5"/>
-        <path d="M22 16l-5.5-5.5L6 20"/>
-      </svg>
-    </button>
-  </nav>
+    </div>
+  </header>
 
-  <main>
-    <section id="profile" class="section">
+  <!-- Content sections -->
+  <main id="content">
+    <section id="about" class="section">
       <div class="section-content">
-        <div class="profile-header">
-          <div class="profile-avatar">YX</div>
-          <div class="profile-info">
-            <h1>Yong Yi Xian</h1>
-            <p class="subtitle">Software Engineer &amp; Researcher</p>
-          </div>
-        </div>
+        <h2>About</h2>
         <p class="bio">
           I build systems at the intersection of software engineering and machine learning.
           Passionate about distributed systems, data infrastructure, and turning complex problems

@@ -1,18 +1,20 @@
 (function () {
   'use strict';
 
-  var navButtons = document.querySelectorAll('.nav-icon');
-  var sections = document.querySelectorAll('.section');
+  var heroNavBtns = document.querySelectorAll('.hero-nav-btn');
+  var hero = document.getElementById('hero');
+  var canvasEl = document.getElementById('particle-canvas');
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
   var galleryGrid = document.getElementById('gallery-grid');
 
-  // Nav icon hover → particle morph
-  navButtons.forEach(function (btn) {
+  // Hero nav: hover morphs particles, click scrolls to section
+  heroNavBtns.forEach(function (btn) {
+    var icon = btn.getAttribute('data-icon');
     var section = btn.getAttribute('data-section');
 
     btn.addEventListener('mouseenter', function () {
-      window.triggerMorph(section);
+      window.triggerMorph(icon);
     });
 
     btn.addEventListener('mouseleave', function () {
@@ -22,45 +24,20 @@
     btn.addEventListener('click', function () {
       var target = document.getElementById(section);
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
 
-  // Active section tracking via IntersectionObserver
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        var id = entry.target.id;
-        navButtons.forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-section') === id);
-        });
-      }
-    });
-  }, { threshold: 0.4 });
+  // Fade canvas as user scrolls past hero
+  window.addEventListener('scroll', function () {
+    var scrollY = window.scrollY;
+    var heroH = hero.offsetHeight;
+    var ratio = Math.max(0, 1 - scrollY / (heroH * 0.6));
+    canvasEl.style.opacity = ratio;
+  }, { passive: true });
 
-  sections.forEach(function (sec) {
-    observer.observe(sec);
-  });
-
-  // Mobile: morph on section enter since no hover
-  if (window.matchMedia('(max-width: 768px)').matches) {
-    var mobileObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          window.triggerMorph(entry.target.id);
-        } else {
-          window.releaseMorph();
-        }
-      });
-    }, { threshold: 0.5 });
-
-    sections.forEach(function (sec) {
-      mobileObserver.observe(sec);
-    });
-  }
-
-  // Gallery: generate placeholder images with canvas
+  // Gallery: generate placeholder images
   var placeholders = [
     { w: 400, h: 300, hue: 210 },
     { w: 400, h: 500, hue: 340 },
@@ -78,25 +55,17 @@
     c.width = width;
     c.height = height;
     var cx = c.getContext('2d');
-
     var grad = cx.createLinearGradient(0, 0, width, height);
     grad.addColorStop(0, 'hsl(' + hue + ', 30%, 20%)');
     grad.addColorStop(1, 'hsl(' + ((hue + 40) % 360) + ', 25%, 15%)');
     cx.fillStyle = grad;
     cx.fillRect(0, 0, width, height);
-
     for (var i = 0; i < 5; i++) {
       cx.beginPath();
-      cx.arc(
-        Math.random() * width,
-        Math.random() * height,
-        20 + Math.random() * 60,
-        0, Math.PI * 2
-      );
+      cx.arc(Math.random() * width, Math.random() * height, 20 + Math.random() * 60, 0, Math.PI * 2);
       cx.fillStyle = 'hsla(' + ((hue + i * 30) % 360) + ', 20%, 30%, 0.3)';
       cx.fill();
     }
-
     return c.toDataURL('image/jpeg', 0.8);
   }
 
