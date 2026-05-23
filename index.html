@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Yong Yi Xian — software engineer, researcher, and photographer.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Yong Yi Xian — Portfolio">
+  <meta property="og:description" content="Software engineer, researcher, and photographer.">
+  <meta property="og:type" content="website">
+  <title>Yong Yi Xian — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <nav id="side-nav" aria-label="Section navigation">
+    <button class="nav-icon" data-section="profile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+      </svg>
+    </button>
+    <button class="nav-icon" data-section="projects" aria-label="Projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3"/>
+        <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/>
+        <path d="M14 8l-4 8"/>
+      </svg>
+    </button>
+    <button class="nav-icon" data-section="papers" aria-label="Papers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="16" y2="17"/>
+      </svg>
+    </button>
+    <button class="nav-icon" data-section="gallery" aria-label="Gallery">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <circle cx="8.5" cy="10.5" r="2.5"/>
+        <path d="M22 16l-5.5-5.5L6 20"/>
+      </svg>
+    </button>
+  </nav>
+
+  <main>
+    <section id="profile" class="section">
+      <div class="section-content">
+        <div class="profile-header">
+          <div class="profile-avatar">YX</div>
+          <div class="profile-info">
+            <h1>Yong Yi Xian</h1>
+            <p class="subtitle">Software Engineer &amp; Researcher</p>
+          </div>
+        </div>
+        <p class="bio">
+          I build systems at the intersection of software engineering and machine learning.
+          Passionate about distributed systems, data infrastructure, and turning complex problems
+          into elegant solutions. When I'm not coding, you'll find me behind a camera lens.
+        </p>
+        <div class="social-links">
+          <a href="https://github.com/yxian29" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:hello@example.com">Email</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-content">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <a class="project-card" href="https://github.com/yxian29" target="_blank" rel="noopener">
+            <h3>distributed-cache</h3>
+            <p>A high-performance distributed caching layer with consistent hashing and automatic rebalancing.</p>
+            <div class="project-tags">
+              <span>Go</span><span>Redis</span><span>gRPC</span>
+            </div>
+          </a>
+          <a class="project-card" href="https://github.com/yxian29" target="_blank" rel="noopener">
+            <h3>ml-pipeline</h3>
+            <p>End-to-end ML training pipeline with automated feature engineering and model versioning.</p>
+            <div class="project-tags">
+              <span>Python</span><span>PyTorch</span><span>Airflow</span>
+            </div>
+          </a>
+          <a class="project-card" href="https://github.com/yxian29" target="_blank" rel="noopener">
+            <h3>stream-processor</h3>
+            <p>Real-time event stream processing engine supporting windowed aggregations and exactly-once semantics.</p>
+            <div class="project-tags">
+              <span>Rust</span><span>Kafka</span><span>RocksDB</span>
+            </div>
+          </a>
+          <a class="project-card" href="https://github.com/yxian29" target="_blank" rel="noopener">
+            <h3>viz-toolkit</h3>
+            <p>Interactive data visualization library for web dashboards with WebGL-accelerated rendering.</p>
+            <div class="project-tags">
+              <span>TypeScript</span><span>WebGL</span><span>D3</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="papers" class="section">
+      <div class="section-content">
+        <h2>Publications</h2>
+        <div class="papers-list">
+          <article class="paper-card">
+            <h3>Scalable Feature Stores for Real-Time ML Inference</h3>
+            <p class="paper-authors">Y. Xian, A. Smith, B. Johnson</p>
+            <p class="paper-venue">Conference on Machine Learning Systems (MLSys), 2025</p>
+            <div class="paper-links">
+              <a href="#">PDF</a>
+              <a href="#">arXiv</a>
+              <a href="#">Code</a>
+            </div>
+          </article>
+          <article class="paper-card">
+            <h3>Adaptive Load Balancing in Heterogeneous GPU Clusters</h3>
+            <p class="paper-authors">Y. Xian, C. Lee, D. Wang</p>
+            <p class="paper-venue">ACM Symposium on Cloud Computing (SoCC), 2024</p>
+            <div class="paper-links">
+              <a href="#">PDF</a>
+              <a href="#">arXiv</a>
+            </div>
+          </article>
+          <article class="paper-card">
+            <h3>Efficient Graph Neural Networks on Streaming Data</h3>
+            <p class="paper-authors">Y. Xian, E. Chen</p>
+            <p class="paper-venue">International Conference on Learning Representations (ICLR), 2024</p>
+            <div class="paper-links">
+              <a href="#">PDF</a>
+              <a href="#">arXiv</a>
+              <a href="#">Code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="section-content">
+        <h2>Gallery</h2>
+        <div class="gallery-grid" id="gallery-grid">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
