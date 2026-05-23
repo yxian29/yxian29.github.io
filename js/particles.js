@@ -63,90 +63,47 @@
       ctx.fillText('</>', s / 2, s / 2);
     },
     papers: function (ctx, s) {
-      var cx = s / 2, cy = s * 0.55;
-      var bw = s * 0.38, bh = s * 0.45;
-      var spine = s * 0.02;
-      ctx.beginPath();
-      ctx.moveTo(cx - spine, cy - bh * 0.5);
-      ctx.quadraticCurveTo(cx - bw * 0.5, cy - bh * 0.6, cx - bw, cy - bh * 0.35);
-      ctx.lineTo(cx - bw, cy + bh * 0.45);
-      ctx.quadraticCurveTo(cx - bw * 0.5, cy + bh * 0.35, cx - spine, cy + bh * 0.5);
-      ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(cx + spine, cy - bh * 0.5);
-      ctx.quadraticCurveTo(cx + bw * 0.5, cy - bh * 0.6, cx + bw, cy - bh * 0.35);
-      ctx.lineTo(cx + bw, cy + bh * 0.45);
-      ctx.quadraticCurveTo(cx + bw * 0.5, cy + bh * 0.35, cx + spine, cy + bh * 0.5);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,0.3)';
-      for (var i = 0; i < 5; i++) {
-        var ly = cy - bh * 0.2 + i * (bh * 0.12);
-        ctx.fillRect(cx - bw * 0.85, ly, bw * 0.65 - i * s * 0.02, s * 0.02);
-      }
-      for (var j = 0; j < 5; j++) {
-        var ry = cy - bh * 0.2 + j * (bh * 0.12);
-        ctx.fillRect(cx + spine + bw * 0.1, ry, bw * 0.65 - j * s * 0.015, s * 0.02);
-      }
-      ctx.fillStyle = '#fff';
-      var capY = s * 0.18;
-      ctx.beginPath();
-      ctx.moveTo(cx, capY - s * 0.08);
-      ctx.lineTo(cx + s * 0.2, capY);
-      ctx.lineTo(cx, capY + s * 0.05);
-      ctx.lineTo(cx - s * 0.2, capY);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillRect(cx - s * 0.08, capY - s * 0.04, s * 0.16, s * 0.04);
-      ctx.beginPath();
-      ctx.moveTo(cx + s * 0.15, capY);
-      ctx.lineTo(cx + s * 0.2, capY + s * 0.12);
-      ctx.lineWidth = s * 0.015;
       ctx.strokeStyle = '#fff';
-      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.lineWidth = s * 0.015;
+      var cx = s / 2, cy = s / 2, rx = s * 0.35, ry = s * 0.12;
+      for (var i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(i * Math.PI / 3);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
       ctx.beginPath();
-      ctx.arc(cx + s * 0.2, capY + s * 0.13, s * 0.02, 0, Math.PI * 2);
+      ctx.arc(cx, cy, s * 0.06, 0, Math.PI * 2);
       ctx.fill();
+      var angles = [0.3, 2.4, 4.5];
+      for (var j = 0; j < 3; j++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(j * Math.PI / 3);
+        var ex = Math.cos(angles[j]) * rx;
+        var ey = Math.sin(angles[j]) * ry;
+        ctx.beginPath();
+        ctx.arc(ex, ey, s * 0.025, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
     },
     gallery: function (ctx, s) {
-      var bx = s * 0.1, by = s * 0.3;
-      var bw = s * 0.8, bh = s * 0.48;
-      var r = s * 0.05;
-      ctx.beginPath();
-      ctx.roundRect(bx, by, bw, bh, r);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.roundRect(s * 0.32, by - s * 0.1, s * 0.22, s * 0.12, [r, r, 0, 0]);
-      ctx.fill();
-      var lx = s * 0.5, ly = by + bh * 0.5;
-      var lr = s * 0.16;
-      ctx.beginPath();
-      ctx.arc(lx, ly, lr, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0,0,0,0.4)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(lx, ly, lr * 0.75, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.15)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(lx, ly, lr * 0.45, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0,0,0,0.5)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(lx - lr * 0.2, ly - lr * 0.25, lr * 0.15, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.3)';
-      ctx.fill();
       ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.roundRect(s * 0.68, by + s * 0.04, s * 0.1, s * 0.06, s * 0.02);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(s * 0.62, by - s * 0.02, s * 0.03, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,0.2)';
-      for (var i = 0; i < 3; i++) {
-        ctx.fillRect(bx + s * 0.03, by + s * 0.08 + i * s * 0.06, s * 0.06, s * 0.03);
+      var gap = s * 0.04;
+      var m = s * 0.12;
+      var w = (s - m * 2 - gap * 2) / 3;
+      var rad = s * 0.02;
+      for (var r = 0; r < 3; r++) {
+        for (var c = 0; c < 3; c++) {
+          ctx.beginPath();
+          ctx.roundRect(m + c * (w + gap), m + r * (w + gap), w, w, rad);
+          ctx.fill();
+        }
       }
     }
   };
