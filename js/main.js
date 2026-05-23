@@ -67,48 +67,84 @@
     topBar.classList.toggle('scrolled', scrollY > 50);
   }, { passive: true });
 
-  // Gallery: generate placeholder images
-  var placeholders = [
-    { w: 400, h: 300, hue: 210 },
-    { w: 400, h: 500, hue: 340 },
-    { w: 400, h: 350, hue: 160 },
-    { w: 400, h: 450, hue: 30 },
-    { w: 400, h: 280, hue: 270 },
-    { w: 400, h: 400, hue: 190 },
-    { w: 400, h: 320, hue: 50 },
-    { w: 400, h: 480, hue: 120 },
-    { w: 400, h: 360, hue: 300 },
-  ];
+  // Projects: load from GitHub API filtered by 'featured' topic
+  var projectsGrid = document.getElementById('projects-grid');
+  var GITHUB_USER = 'yxian29';
 
-  function generatePlaceholder(width, height, hue) {
-    var c = document.createElement('canvas');
-    c.width = width;
-    c.height = height;
-    var cx = c.getContext('2d');
-    var grad = cx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, 'hsl(' + hue + ', 30%, 20%)');
-    grad.addColorStop(1, 'hsl(' + ((hue + 40) % 360) + ', 25%, 15%)');
-    cx.fillStyle = grad;
-    cx.fillRect(0, 0, width, height);
-    for (var i = 0; i < 5; i++) {
-      cx.beginPath();
-      cx.arc(Math.random() * width, Math.random() * height, 20 + Math.random() * 60, 0, Math.PI * 2);
-      cx.fillStyle = 'hsla(' + ((hue + i * 30) % 360) + ', 20%, 30%, 0.3)';
-      cx.fill();
+  fetch('https://api.github.com/users/' + GITHUB_USER + '/repos?sort=updated&per_page=100', {
+    headers: { 'Accept': 'application/vnd.github.mercy-preview+json' }
+  })
+    .then(function (res) { return res.json(); })
+    .then(function (repos) {
+      var featured = repos.filter(function (r) {
+        return Array.isArray(r.topics) && r.topics.includes('featured');
+      });
+
+      // Fallback: show most-starred repos if none tagged
+      if (featured.length === 0) {
+        featured = repos
+          .filter(function (r) { return !r.fork; })
+          .sort(function (a, b) { return b.stargazers_count - a.stargazers_count; })
+          .slice(0, 4);
+      }
+
+      projectsGrid.innerHTML = '';
+      featured.forEach(function (repo) {
+        var langs = repo.language ? '<span>' + repo.language + '</span>' : '';
+        var stars = repo.stargazers_count > 0
+          ? '<span>★ ' + repo.stargazers_count + '</span>'
+          : '';
+        var card = document.createElement('a');
+        card.className = 'project-card';
+        card.href = repo.html_url;
+        card.target = '_blank';
+        card.rel = 'noopener';
+        card.innerHTML =
+          '<h3>' + repo.name + '</h3>' +
+          '<p>' + (repo.description || 'No description provided.') + '</p>' +
+          '<div class="project-tags">' + langs + stars + '</div>';
+        projectsGrid.appendChild(card);
+      });
+
+      if (featured.length === 0) {
+        projectsGrid.innerHTML = '<p class="projects-loading">No projects found.</p>';
+      }
+    })
+    .catch(function () {
+      projectsGrid.innerHTML = '<p class="projects-loading">Could not load projects. <a href="https://github.com/' + GITHUB_USER + '" target="_blank" rel="noopener">View on GitHub →</a></p>';
+    });
+
+  // Gallery: load from Flickr public feed via JSONP (bypasses CORS)
+  var FLICKR_USER_ID = '27012667@N00';
+
+  window.flickrCallback = function (data) {
+    galleryGrid.innerHTML = '';
+    (data.items || []).forEach(function (item) {
+      var base = item.media.m.replace('_m.jpg', '');
+      var div = document.createElement('div');
+      div.className = 'gallery-item';
+      div.setAttribute('data-full', base + '-b.jpg');
+      var img = document.createElement('img');
+      img.alt = item.title || 'Photo';
+      img.loading = 'lazy';
+      // Try -z.jpg (640px), fall back to _m.jpg (240px) if it fails
+      img.src = base + '-z.jpg';
+      img.onerror = function () { this.src = base + '_m.jpg'; };
+      div.appendChild(img);
+      galleryGrid.appendChild(div);
+    });
+    if (!data.items || data.items.length === 0) {
+      galleryGrid.innerHTML = '<p style="color:var(--text-muted);font-size:.85rem">No photos found.</p>';
     }
-    return c.toDataURL('image/jpeg', 0.8);
-  }
+  };
 
-  placeholders.forEach(function (p) {
-    var div = document.createElement('div');
-    div.className = 'gallery-item';
-    var img = document.createElement('img');
-    img.src = generatePlaceholder(p.w, p.h, p.hue);
-    img.alt = 'Gallery photo';
-    img.loading = 'lazy';
-    div.appendChild(img);
-    galleryGrid.appendChild(div);
-  });
+  var script = document.createElement('script');
+  script.src = 'https://www.flickr.com/services/feeds/photos_public.gne?id='
+    + FLICKR_USER_ID + '&format=json&jsoncallback=flickrCallback';
+  script.onerror = function () {
+    galleryGrid.innerHTML = '<p style="color:var(--text-muted);font-size:.85rem">Could not load gallery. <a href="https://www.flickr.com/photos/' + FLICKR_USER_ID + '" target="_blank" rel="noopener">View on Flickr →</a></p>';
+  };
+  document.head.appendChild(script);
 
   // Lightbox
   galleryGrid.addEventListener('click', function (e) {
@@ -116,7 +152,7 @@
     if (!item) return;
     var img = item.querySelector('img');
     if (!img) return;
-    lightboxImg.src = img.src;
+    lightboxImg.src = item.getAttribute('data-full') || img.src;
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
   });
