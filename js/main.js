@@ -49,7 +49,8 @@
       // Footer
       var footerLinks = document.getElementById('footer-links');
       footerLinks.innerHTML = socialLinks.innerHTML;
-      document.getElementById('footer-copy').textContent = '© ' + cfg.copyright + '. All rights reserved.';
+      var year = new Date().getFullYear();
+      document.getElementById('footer-copy').textContent = '© ' + year + ' ' + cfg.copyright + '. All rights reserved.';
 
       // Store config for use by other loaders
       window._cfg = cfg;
