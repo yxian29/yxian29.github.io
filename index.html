@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of Yong Yi Xian — software engineer, researcher, and photographer.">
+  <meta name="description" id="meta-description" content="">
   <meta name="theme-color" content="#0a0a0a">
-  <meta property="og:title" content="Yong Yi Xian — Portfolio">
-  <meta property="og:description" content="Software engineer, researcher, and photographer.">
+  <meta property="og:title" id="og-title" content="">
+  <meta property="og:description" id="og-description" content="">
   <meta property="og:type" content="website">
-  <title>Yong Yi Xian — Portfolio</title>
+  <title id="page-title"></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
 
   <!-- Top bar -->
   <nav id="top-bar">
-    <a class="top-bar-name" href="#">YX</a>
+    <a class="top-bar-name" href="#" id="top-bar-initials"></a>
     <button id="theme-toggle" aria-label="Toggle theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <circle cx="12" cy="12" r="5"/>
@@ -34,8 +34,8 @@
   <!-- Hero: full-screen particle showcase -->
   <header id="hero">
     <div class="hero-content">
-      <h1 class="hero-name">Yong Yi Xian</h1>
-      <p class="hero-tagline">Software Engineer &amp; Researcher</p>
+      <h1 class="hero-name" id="hero-name"></h1>
+      <p class="hero-tagline" id="hero-tagline"></p>
     </div>
     <nav class="hero-nav">
       <button class="hero-nav-btn" data-icon="profile" data-section="about">About</button>
@@ -55,18 +55,11 @@
     <section id="about" class="section">
       <div class="section-content">
         <div class="about-header">
-          <img class="profile-photo" src="https://github.com/yxian29.png" alt="Yong Yi Xian">
+          <img class="profile-photo" id="profile-photo" src="" alt="">
           <div>
             <h2>About</h2>
-            <p class="bio">
-              I build systems at the intersection of software engineering and machine learning.
-              Passionate about distributed systems, data infrastructure, and turning complex problems
-              into elegant solutions. When I'm not coding, you'll find me behind a camera lens.
-            </p>
-            <div class="social-links">
-              <a href="https://github.com/yxian29" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://www.linkedin.com/in/yong-yi-xian-ab166233/" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
+            <p class="bio" id="bio"></p>
+            <div class="social-links" id="social-links"></div>
           </div>
         </div>
       </div>
@@ -87,18 +80,14 @@
     <section id="gallery" class="section">
       <div class="section-content">
         <h2>Gallery</h2>
-        <div class="gallery-grid" id="gallery-grid">
-        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
   </main>
 
   <footer id="site-footer">
-    <div class="footer-links">
-      <a href="https://github.com/yxian29" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/yong-yi-xian-ab166233/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <p class="footer-copy">&copy; 2025 Yong Yi Xian. All rights reserved.</p>
+    <div class="footer-links" id="footer-links"></div>
+    <p class="footer-copy" id="footer-copy"></p>
   </footer>
 
   <div id="lightbox" class="lightbox" hidden>
