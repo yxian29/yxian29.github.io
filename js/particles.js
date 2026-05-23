@@ -5,7 +5,7 @@
   const ctx = canvas.getContext('2d');
 
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
-  const PARTICLE_COUNT = isMobile ? 1500 : 4000;
+  const PARTICLE_COUNT = isMobile ? 2000 : 5500;
   const ICON_SAMPLE_SIZE = 200;
   const ICON_DISPLAY_SIZE_RATIO = 0.9;
 
@@ -16,6 +16,8 @@
   let mouseX = -9999, mouseY = -9999;
   let lastMouseMove = 0;
   const IDLE_TIMEOUT = 1500;
+  const REPEL_RADIUS = 150;
+  const REPEL_FORCE = 8;
 
   let rotYaw = 0, rotPitch = 0;
   let targetYaw = 0, targetPitch = 0;
@@ -36,14 +38,16 @@
       this.projX = 0;
       this.projY = 0;
       var r = Math.random();
-      this.size = r < 0.5 ? 0.4 + Math.random() * 0.4
-                 : r < 0.85 ? 0.9 + Math.random() * 0.5
-                 : 1.5 + Math.random() * 0.5;
-      this.alpha = 0.3 + Math.random() * 0.5;
+      this.size = r < 0.4 ? 0.8 + Math.random() * 0.6
+                 : r < 0.8 ? 1.5 + Math.random() * 0.8
+                 : 2.5 + Math.random() * 1.0;
+      this.alpha = 0.5 + Math.random() * 0.5;
+      this.lightness = 65 + Math.random() * 35;
       this.morphProgress = 0;
       this.isMorphing = false;
       this.phase = Math.random() * Math.PI * 2;
       this._perspective = 1;
+      this.mouseDist = 9999;
     }
   }
 
@@ -242,9 +246,22 @@
         p.y += (p.targetY - p.y) * 0.08;
         p.z += (p.targetZ - p.z) * 0.08;
         p.morphProgress = Math.min(1, p.morphProgress + 0.025);
+        p.mouseDist = 9999;
       } else {
         var driftX = Math.sin(time + p.phase) * 0.4;
         var driftY = Math.cos(time * 0.7 + p.phase * 1.3) * 0.4;
+
+        var mdx = p.x - mouseX;
+        var mdy = p.y - mouseY;
+        var mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+        p.mouseDist = mDist;
+
+        if (mDist < REPEL_RADIUS && mDist > 0) {
+          var force = (1 - mDist / REPEL_RADIUS) * REPEL_FORCE;
+          driftX += (mdx / mDist) * force;
+          driftY += (mdy / mDist) * force;
+        }
+
         p.x += (p.baseX - p.x) * 0.015 + driftX;
         p.y += (p.baseY - p.y) * 0.015 + driftY;
         p.z += (0 - p.z) * 0.02;
@@ -271,11 +288,14 @@
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
       var persp = p._perspective;
-      var alpha = p.alpha * (0.4 + p.morphProgress * 0.4) * Math.min(persp, 1.2);
-      if (alpha < 0.02) continue;
-      var sz = p.size * persp * (1 - p.morphProgress * 0.2);
-      if (sz < 0.3) continue;
-      ctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
+      var mouseGlow = p.mouseDist < REPEL_RADIUS ? (1 - p.mouseDist / REPEL_RADIUS) * 0.6 : 0;
+      var alpha = p.alpha * (0.15 + p.morphProgress * 0.75 + mouseGlow) * Math.min(persp, 1.2);
+      if (alpha < 0.03) continue;
+      var sz = p.size * persp * (1 - p.morphProgress * 0.15);
+      if (sz < 0.4) continue;
+
+      var lit = p.lightness * (1 - p.morphProgress * 0.4) + mouseGlow * 20;
+      ctx.fillStyle = 'hsla(0,0%,' + lit + '%,' + alpha.toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(p.projX, p.projY, sz, 0, 6.2832);
       ctx.fill();
