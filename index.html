@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" id="meta-description" content="">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#0d1117">
   <meta property="og:title" id="og-title" content="">
   <meta property="og:description" id="og-description" content="">
   <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4e44119">
 </head>
 <body>
   <canvas id="particle-canvas"></canvas>
@@ -20,6 +20,9 @@
   <!-- Top bar -->
   <nav id="top-bar">
     <a class="top-bar-name" href="#" id="top-bar-initials"></a>
+    <button id="cmd-hint" aria-label="Open command palette" onclick="document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true,bubbles:true}))">
+      <kbd>⌘K</kbd>
+    </button>
     <button id="theme-toggle" aria-label="Toggle theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <circle cx="12" cy="12" r="5"/>
@@ -36,12 +39,26 @@
     <div class="hero-content">
       <h1 class="hero-name" id="hero-name"></h1>
       <p class="hero-tagline" id="hero-tagline"></p>
+      <p class="hero-prompt" id="hero-prompt"></p>
     </div>
     <nav class="hero-nav">
-      <button class="hero-nav-btn" data-icon="profile" data-section="about">About</button>
-      <button class="hero-nav-btn" data-icon="projects" data-section="projects">Projects</button>
-      <button class="hero-nav-btn" data-icon="gallery" data-section="gallery">Gallery</button>
+      <button class="hero-nav-btn" data-icon="profile" data-section="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        About
+      </button>
+      <button class="hero-nav-btn" data-icon="projects" data-section="projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Projects
+      </button>
+      <button class="hero-nav-btn" data-icon="gallery" data-section="gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Gallery
+      </button>
     </nav>
+    <div id="idle-proverb" class="idle-proverb" hidden>
+      <p class="proverb-zh"></p>
+      <p class="proverb-en"></p>
+    </div>
     <div class="scroll-cue">
       <span>scroll</span>
       <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -54,9 +71,12 @@
   <main id="content">
     <section id="about" class="section">
       <div class="section-content">
-        <div class="about-header">
-          <img class="profile-photo" id="profile-photo" src="" alt="">
-          <div>
+        <div class="about-layout">
+          <div class="about-photo-wrap">
+            <img class="about-photo" id="about-photo" src="" alt="">
+            <img class="profile-photo" id="profile-photo" src="" alt="">
+          </div>
+          <div class="about-body">
             <h2>About</h2>
             <p class="bio" id="bio"></p>
             <div class="social-links" id="social-links"></div>
@@ -90,12 +110,34 @@
     <p class="footer-copy" id="footer-copy"></p>
   </footer>
 
+  <!-- Command palette -->
+  <div id="cmd-palette" class="cmd-palette" hidden>
+    <div class="cmd-backdrop"></div>
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <svg class="cmd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="cmd-input" class="cmd-input" placeholder="Type a command…" autocomplete="off" spellcheck="false">
+        <kbd class="cmd-esc">esc</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
+    </div>
+  </div>
+
   <div id="lightbox" class="lightbox" hidden>
     <button class="lightbox-close" aria-label="Close">&times;</button>
     <img id="lightbox-img" src="" alt="">
   </div>
 
-  <script src="js/particles.js"></script>
-  <script src="js/main.js"></script>
+  <div id="game-hint" class="game-hint" hidden>
+    <span>✦ Constellation Draw — click two stars to connect them</span>
+    <kbd>ESC</kbd> to exit
+  </div>
+
+  <div id="fun-toast" class="fun-toast" hidden></div>
+
+  <script src="js/particles.js?v=4e44119"></script>
+  <script src="js/main.js?v=4e44119"></script>
 </body>
 </html>

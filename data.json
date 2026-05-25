@@ -2,9 +2,75 @@
   "name": "Yong Yi Xian",
   "initials": "YX",
   "tagline": "Software Engineering Leader | Big Data | ML | AI",
+  "prompt": "> You are a hands-on engineering leader: strategic thinker, decision maker, talent builder.",
   "bio": "I lead AI-native engineering teams building production-ready systems at scale. Passionate about distributed systems, analytics, and ML. Obsessed with embedding intelligent features into product roadmaps and solving hard problems simply. When I'm not coding, you'll find me behind a camera lens.",
   "github": "yxian29",
   "linkedin": "https://www.linkedin.com/in/yong-yi-xian-ab166233/",
   "flickrUserId": "27012667@N00",
-  "copyright": "Yong Yi Xian"
+  "copyright": "Yong Yi Xian",
+  "funFact": "I once debugged a production incident from a beach in Bali. The ocean didn't care about my SLA.",
+  "darkIdleEffects": ["milky", "meteor"],
+  "lightIdleEffects": ["flock", "tornado", "gravity"],
+  "_idleEffectsAvailable": ["flock", "tornado", "gravity", "meteor", "milky"],
+  "idleDelay": 10,
+  "idleProverbs": {
+    "meteor": {
+      "zh": "流星之所以美丽，在于它燃烧的过程；人生之所以璀璨，在于你拼搏的瞬间",
+      "en": "A meteor is beautiful because it burns; a life shines because you fight for every moment."
+    },
+    "milky": {
+      "zh": "仰望星空，脚踏实地",
+      "en": "Gaze at the stars, but keep your feet on the ground."
+    },
+    "flock": {
+      "zh": "众鸟高飞尽，孤云独去闲",
+      "en": "All birds have flown away; a lone cloud drifts idle."
+    },
+    "tornado": {
+      "zh": "风暴过后，留下的是更坚韧的根",
+      "en": "After the storm, what remains are stronger roots."
+    },
+    "gravity": {
+      "zh": "吸引力法则：你相信什么，就会成为什么",
+      "en": "Law of Attraction: what you believe, you become."
+    }
+  },
+  "constellations": [
+    {
+      "name": "Orion (The Hunter)",
+      "figure": "fig_orion",
+      "stars": [[0.35, 0.12], [0.65, 0.15], [0.42, 0.40], [0.50, 0.38], [0.58, 0.40], [0.32, 0.78], [0.68, 0.82]],
+      "connections": [[0,2],[1,4],[2,3],[3,4],[2,5],[4,6]]
+    },
+    {
+      "name": "Ursa Major (Big Dipper)",
+      "figure": "fig_ursamajor",
+      "stars": [[0.28, 0.20], [0.18, 0.35], [0.30, 0.42], [0.38, 0.28], [0.52, 0.38], [0.65, 0.30], [0.80, 0.18]],
+      "connections": [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]]
+    },
+    {
+      "name": "Ursa Minor (Little Dipper)",
+      "figure": "fig_ursaminor",
+      "stars": [[0.72, 0.12], [0.65, 0.25], [0.58, 0.35], [0.50, 0.42], [0.38, 0.55], [0.48, 0.60], [0.42, 0.48]],
+      "connections": [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
+    },
+    {
+      "name": "Leo (The Lion)",
+      "figure": "fig_leo",
+      "stars": [[0.30, 0.52], [0.25, 0.35], [0.35, 0.18], [0.50, 0.20], [0.55, 0.38], [0.75, 0.55]],
+      "connections": [[0,1],[1,2],[2,3],[3,4],[4,0],[4,5]]
+    },
+    {
+      "name": "Scorpius (The Scorpion)",
+      "figure": "fig_scorpius",
+      "stars": [[0.25, 0.12], [0.20, 0.28], [0.40, 0.22], [0.50, 0.38], [0.58, 0.55], [0.65, 0.72], [0.72, 0.85]],
+      "connections": [[0,2],[1,2],[2,3],[3,4],[4,5],[5,6]]
+    },
+    {
+      "name": "Cassiopeia",
+      "figure": "fig_cassiopeia",
+      "stars": [[0.20, 0.32], [0.35, 0.62], [0.50, 0.38], [0.65, 0.62], [0.80, 0.32]],
+      "connections": [[0,1],[1,2],[2,3],[3,4]]
+    }
+  ]
 }
